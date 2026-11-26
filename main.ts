@@ -13,6 +13,10 @@ if (ENTRY.length < 1 || ENTRY.length > 400 || ENTRY.trim().length === 0) {
   throw new Error(`Entry must be 1-400 chars, got ${ENTRY.length}`);
 }
 
+// The judge reads exactly what this file writes; keep the entry on one
+// line so the two sentences stay a single program output.
+const OUTPUT_PATH = "/output/entry.txt";
+
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", ENTRY, "utf8");
-console.log(`Wrote ${ENTRY.length} chars to /output/entry.txt`);
+writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
+console.log(`Wrote ${ENTRY.length} chars to ${OUTPUT_PATH}`);
